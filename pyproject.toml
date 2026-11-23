@@ -53,10 +53,12 @@ tests = [
     "ruff",
     "pyright",
     "django-stubs",
+    "types-factory-boy",
     "decouple-types",
     "redis",
     "time-machine",
     "sphinx",
+    "factory_boy"
 ]
 docs = [
     "sphinx",
