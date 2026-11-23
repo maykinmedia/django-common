@@ -3,7 +3,7 @@ Custom Django system checks to prevent common mistakes.
 """
 
 import os
-from collections.abc import Sequence
+from collections.abc import Generator, Sequence
 
 from django.apps import AppConfig, apps
 from django.conf import settings
@@ -85,3 +85,9 @@ def check_privilege_escalation_prevention_enabled(
             id="maykin.W002",
         )
     ]
+
+
+def get_subclasses[T: type](cls: T) -> Generator[T, T]:
+    for subclass in cls.__subclasses__():
+        yield from get_subclasses(subclass)
+        yield subclass
