@@ -10,8 +10,8 @@ from maykin_common.migration_operations import ResetSequences
 
 
 class Migration(migrations.Migration):
-    dependencies: ClassVar[Sequence[tuple[str, str]]] = []
+    dependencies: ClassVar[Sequence[tuple[str, str]]] = []  # pyright:ignore[reportIncompatibleVariableOverride]
 
-    operations: ClassVar[Sequence[Operation]] = [
+    operations: ClassVar[Sequence[Operation]] = [  # pyright:ignore[reportIncompatibleVariableOverride]
         ResetSequences(),
     ]
