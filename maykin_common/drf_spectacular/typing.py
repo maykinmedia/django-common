@@ -1,4 +1,4 @@
-from typing import Required, TypedDict
+from typing import NotRequired, Required, TypedDict
 
 
 class Tag(TypedDict, total=False):
@@ -12,4 +12,4 @@ class Operation(TypedDict, total=False):
 
 class Schema(TypedDict, total=False):
     paths: dict[str, dict[str, Operation]]
-    tags: list[Tag]
+    tags: NotRequired[list[Tag]]
