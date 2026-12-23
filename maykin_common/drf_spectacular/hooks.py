@@ -8,6 +8,8 @@ validation or emit warnings. The hooks in this module address these.
 import itertools
 from collections.abc import MutableMapping, Sequence
 
+from .typing import Schema, Tag
+
 
 def remove_invalid_url_defaults(result, *args, **kwargs):
     """
@@ -90,4 +92,23 @@ def remove_invalid_url_defaults(result, *args, **kwargs):
             case _:
                 continue
 
+    return result
+
+
+def automatic_tag_inclusion(result: Schema, *args, **kwargs) -> Schema:
+    """
+    Declare every operation tag in the top level ``tags``.
+
+    Tags from the ``TAGS`` setting keep their order and description. Tags that only
+    operations use follow, sorted by name.
+    """
+    declared = result.get("tags", [])
+    used = {
+        tag
+        for path in result.get("paths", {}).values()
+        for operation in path.values()
+        for tag in operation.get("tags", [])
+    }
+    missing = sorted(used - {tag["name"] for tag in declared})
+    result["tags"] = [*declared, *(Tag(name=name) for name in missing)]
     return result
