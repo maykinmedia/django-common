@@ -53,10 +53,12 @@ tests = [
     "ruff",
     "pyright",
     "django-stubs",
+    "types-factory-boy",
     "decouple-types",
     "redis",
     "time-machine",
     "sphinx",
+    "factory_boy"
 ]
 docs = [
     "sphinx",
@@ -106,6 +108,9 @@ structlog = [
 yubin = [
     "django-yubin>=2.0.0",
     "filelock",
+]
+rest_framework = [
+    "djangorestframework"
 ]
 
 [tool.setuptools.packages.find]
