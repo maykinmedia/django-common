@@ -1,4 +1,3 @@
-import fcntl
 import os
 from io import StringIO
 from multiprocessing import Process
@@ -12,6 +11,7 @@ import time_machine
 from django_yubin.models import Message
 from filelock import FileLock
 
+from .lock_helpers import create_lock_file
 from .utils import create_message
 
 pytestmark = [
@@ -169,17 +169,11 @@ def test_send_all_mails_lockfile_stale(lock_file: Path):
     )
     lock_file.touch()
 
-    def create_lock_file(lock_file_path: Path) -> None:
-        """
-        Create a lock file without releasing.
-        """
-        fd = os.open(lock_file_path, os.O_RDWR | os.O_TRUNC)
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-
     p = Process(target=create_lock_file, args=(lock_file,))
     p.start()
     assert os.getpid() != p.pid
     p.join()
+    assert p.exitcode == 0
 
     call_command("send_all_mail")
 
